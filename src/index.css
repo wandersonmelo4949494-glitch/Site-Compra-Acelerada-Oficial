@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+/* Fonte principal - Corleone Due para títulos e destaques */
+@font-face {
+  font-family: 'Corleone Due';
+  src: url('https://www.onlinewebfonts.com/svg/download?file_id=e328dbe5d7aa7bc2fb0f44da6e1ecfed') format('woff2'),
+       url('https://www.onlinewebfonts.com/svg/download?file_id=e328dbe5d7aa7bc2fb0f44da6e1ecfed') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --vitrine-background: 0 82% 43%;
+    --vitrine-foreground: 0 0% 100%;
+    --vitrine-accent: 48 100% 65%;
+    --vitrine-ink: 0 0% 8%;
+    --vitrine-device: 0 0% 5%;
+    --vitrine-device-edge: 0 0% 23%;
+    --vitrine-device-metal: 0 0% 15%;
+    --vitrine-device-shadow: 0 0% 0%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 0 83% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 91%;
+    --input: 0 0% 91%;
+    --ring: 0 83% 42%;
+
+    --radius: 0.5rem;
+
+    --honda-red: 0 83% 42%;
+    --honda-red-dark: 0 75% 35%;
+    --whatsapp-green: 142 70% 49%;
+    --copper: 28 73% 44%;
+    --text-secondary: 0 0% 47%;
+    --catalog-update-foreground: 0 0% 57%;
+    --export-action: 200 19.148936% 18.431373%;
+    --export-action-foreground: 0 0% 100%;
+    --export-notice-badge: 0 0% 100%;
+    --export-notice-badge-foreground: 0 0% 0%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(0 83% 42%) 0%, hsl(0 75% 35%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-montserrat;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    @apply font-corleone;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-soft {
+    animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.95;
+      transform: scale(1.10);
+    }
+  }
+
+}
+
+/* ===== Barra de avisos: geometry driven by one measured motion clock ===== */
+.aviso-bar {
+  --notice-background: 0 0% 13.333%;
+  --notice-foreground: 0 0% 100%;
+  --notice-highlight: 0 83.051% 41.961%; /* #c41212, seller header strip */
+  --notice-metal: 210 20% 92%;
+  --notice-engine: 215 14% 34%;
+  --notice-seat: 215 20% 17%;
+  --notice-tire: 215 10% 54%;
+  --notice-fairing: 210 14% 82%;
+  background: hsl(var(--notice-background));
+  color: hsl(var(--notice-foreground));
+}
+.aviso-convoy {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  visibility: hidden;
+  will-change: transform;
+}
+.aviso-moto {
+  width: 76px;
+  height: 32px;
+  flex: 0 0 76px;
+  pointer-events: none;
+  will-change: transform;
+}
+.aviso-texto { flex: none; letter-spacing: 0; }
+.aviso-highlight { color: hsl(var(--notice-highlight)); font-weight: 700; font-size: inherit; }
+.aviso-repeat { position: absolute; left: 0; visibility: hidden; will-change: transform; }
+@media (min-width: 600px) and (min-height: 600px) {
+  .aviso-moto { width: 68px; height: 28.632px; flex-basis: 68px; }
+  .aviso-moto > svg { width: 100%; height: 100%; }
+  .aviso-bar .aviso-texto { font-size: 12px; }
+}
+@media (min-width: 1024px) and (pointer: fine) {
+  .aviso-moto { width: 76px; height: 32px; flex-basis: 76px; }
+  .aviso-bar .aviso-texto { font-size: 14px; }
+}
+.aviso-badge {
+  background: hsl(var(--notice-foreground));
+  color: hsl(var(--notice-background));
+  letter-spacing: 0;
+}
+.aviso-wheel { transform-box: fill-box; transform-origin: center; }
+.aviso-metal { stroke: hsl(var(--notice-metal)); }
+.aviso-body { fill: hsl(var(--notice-foreground)); }
+.aviso-fairing { fill: hsl(var(--notice-fairing)); }
+.aviso-engine { fill: hsl(var(--notice-engine)); stroke: hsl(var(--notice-metal)); }
+.aviso-seat { fill: hsl(var(--notice-seat)); stroke: hsl(var(--notice-metal)); }
+.aviso-headlight { fill: hsl(var(--notice-foreground)); }
+.aviso-exhaust { fill: hsl(var(--notice-engine)); stroke: hsl(var(--notice-metal)); }
+.aviso-tire { fill: hsl(var(--notice-background)); stroke: hsl(var(--notice-tire)); }
+.aviso-rim { stroke: hsl(var(--notice-metal)); }
+.aviso-hub { fill: hsl(var(--notice-metal)); }
+
+/* Android only: keep dialogs fixed horizontally while touching/dragging. */
+[data-android-dialog] {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+[data-android-dialog] * { overscroll-behavior-x: none; }
+
+.catalogo-ultima-atualizacao { color: hsl(var(--catalog-update-foreground)); }
+
+/* Isolated showcase styles; catalog and dialog styles remain unchanged. */
+.vitrine { min-height: 100svh; background: hsl(var(--vitrine-background)); color: hsl(var(--vitrine-foreground)); padding: 28px 24px 48px; letter-spacing: 0; }
+.vitrine-brand { display: flex; align-items: center; gap: 6px; max-width: 1120px; margin: 0 auto; font-size: 13px; font-weight: 700; }
+.vitrine-logo { display: block; width: 160px; height: 32px; object-fit: contain; object-position: left center; }
+.vitrine-whatsapp-icon { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+.vitrine-video-notice { margin: 0 auto 20px; max-width: 550px; font-size: 12px; line-height: 1.6; color: hsl(var(--vitrine-foreground)); }
+.vitrine-brand > span:first-child { color: hsl(var(--vitrine-accent)); }
+.vitrine-brand-line { width: 36px; height: 2px; margin-left: 10px; background: hsl(var(--vitrine-accent)); }
+.vitrine-content { max-width: 940px; margin: 40px auto 0; text-align: center; }
+.vitrine h1 { font-family: Montserrat, sans-serif; font-size: 60px; font-weight: 800; line-height: 1.08; letter-spacing: 0; margin: 0; }
+.vitrine h1 span { display: block; color: hsl(var(--vitrine-accent)); }
+.vitrine-description { max-width: 550px; margin: 20px auto 0; font-size: 17px; line-height: 1.65; }
+.vitrine-devices { position: relative; width: min(100%, 780px); margin: 34px auto 30px; padding: 0 30px 22px 0; }
+.vitrine-notebook { width: 100%; }
+.vitrine-notebook-frame { position: relative; width: 91%; margin: auto; border: 2px solid hsl(var(--vitrine-device-edge)); border-radius: 14px 14px 4px 4px; background: hsl(var(--vitrine-device)); padding: 19px 11px 12px; box-shadow: 0 22px 42px hsl(var(--vitrine-device-shadow) / .24); }
+.vitrine-notebook-frame video { display: block; width: 100%; aspect-ratio: 1366 / 820; object-fit: cover; object-position: top; }
+.vitrine-camera { position: absolute; top: 7px; left: 50%; width: 4px; height: 4px; border-radius: 50%; background: hsl(var(--vitrine-device-edge)); }
+.vitrine-notebook-base { position: relative; height: 17px; border-radius: 2px 2px 50% 50%; background: linear-gradient(hsl(var(--vitrine-device-edge)), hsl(var(--vitrine-device))); box-shadow: 0 14px 18px hsl(var(--vitrine-device-shadow) / .22); }
+.vitrine-notebook-base span { display: block; margin: auto; width: 16%; height: 5px; border-radius: 0 0 6px 6px; background: hsl(var(--vitrine-device-metal)); }
+.vitrine-phone { position: absolute; width: 20%; bottom: 0; right: 0; padding: 6px; border: 2px solid hsl(var(--vitrine-device-edge)); border-radius: 24px; background: hsl(var(--vitrine-device)); box-shadow: -8px 12px 24px hsl(var(--vitrine-device-shadow) / .35); }
+.vitrine-phone video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 17px; }
+.vitrine-phone-camera { position: absolute; top: 10px; left: 33%; width: 34%; height: 10px; border-radius: 12px; background: hsl(var(--vitrine-device)); }
+.vitrine-screen { position: relative; }
+.vitrine-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: hsl(var(--vitrine-foreground) / .75); pointer-events: none; }
+.vitrine-loading-dot { position: relative; width: 14px; height: 14px; flex-shrink: 0; animation: vitrine-spin 1s linear infinite; }
+.vitrine-loading-dot::after { content: ""; position: absolute; top: 0; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: hsl(var(--vitrine-foreground) / .85); }
+@keyframes vitrine-spin { to { transform: rotate(360deg); } }
+.vitrine-cta { min-height: 56px; height: auto; padding: 15px 26px; border-radius: 8px; font-size: 16px; box-shadow: 0 8px 22px hsl(var(--vitrine-device-shadow) / .18); }
+@media (max-width: 640px) {
+  .vitrine { padding: 24px 18px 36px; }
+  .vitrine-content { margin-top: 46px; }
+  .vitrine h1 { font-size: 36px; }
+  .vitrine-description { font-size: 14px; max-width: 340px; margin-top: 18px; }
+  .vitrine-devices { margin-top: 36px; margin-bottom: 32px; padding-right: 14px; padding-bottom: 15px; }
+  .vitrine-notebook-frame { padding: 12px 5px 6px; border-radius: 8px 8px 2px 2px; }
+  .vitrine-camera { top: 4px; width: 3px; height: 3px; }
+  .vitrine-notebook-base { height: 10px; }
+  .vitrine-phone { width: 23%; padding: 3px; border-radius: 13px; }
+  .vitrine-phone video { border-radius: 9px; }
+  .vitrine-phone-camera { top: 6px; height: 5px; }
+  .vitrine-cta { font-size: 13px; padding: 14px 16px; gap: 8px; }
+  .vitrine-loading { font-size: 9px; gap: 5px; flex-direction: column; }
+  .vitrine-loading-dot { width: 10px; height: 10px; }
+  .vitrine-loading-dot::after { width: 4px; height: 4px; margin-left: -2px; }
+}
+
+/* Match the existing desktop-only input query; touch tablets keep stacked text. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .catalogo-footer-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .catalogo-footer-info > p { flex: 0 0 auto; white-space: nowrap; }
+  .catalogo-footer-info .catalogo-ultima-atualizacao { order: -1; margin-top: 0; }
+  .catalogo-footer-info .catalogo-footer-indicacao { margin-top: 0; }
+}

@@ -1,0 +1,30 @@
+# Tasks
+- [x] Prepare official PNG paths, independent mockup MP4 playback and notice on the existing red showcase; Chromium checks passed at 1280px, 820px and 390px for sources, autoplay/muted/loop/inline settings, notice, WhatsApp URL and no horizontal overflow. Real playback awaits the user's MP4 files; routing and catalogs unchanged.
+- [ ] Supply official logo.png, whatsapp.png, apresentacao-pc.mp4 and apresentacao-celular.mp4 — awaiting the user's real media.
+- [x] Move the main-domain/www showcase decision ahead of the router; ten unit tests and six production-build browser checks passed for root/admin/www and vendor subdomains, with no Supabase changes. The public site still serves the older index-BS5KG8Sw.js bundle without showcase code.
+- [ ] Deploy the corrected production build to Vercel and recheck the public /admin route — blocked on deployment of the new commit; the current public bundle predates the showcase.
+- [x] Correct showcase routing for main-domain root/admin and editable future paths; nine unit tests and six simulated-host browser checks passed. João/Maria select the unchanged vendor guard, and seller identification tests pass.
+- [ ] Verify full seller catalog rendering after routing correction — existing local catalog environment configuration is missing; no catalog services or configuration were changed.
+- [x] Add the isolated main-domain showcase with replaceable PNG device screens and existing commercial WhatsApp; 15 unit tests and five desktop/tablet/phone viewports passed, including the WhatsApp outgoing request. Existing catalog services and vendor detection remain unchanged; hosted seller content is not locally verifiable without its existing environment configuration.
+- [x] Reorganize only the homepage footer using the existing date configuration; eighteen Chromium fixture checks passed across desktop, phones and tablets, including enabled/disabled/re-enabled polling, date appearance and link preservation.
+- [ ] Verify footer toggles against the hosted catalog configuration — no managed backend connection is available; local checks used simulated view responses without changing hosted data.
+- [x] Previous above-advantages date placement superseded by the requested footer placement; existing notice highlights retain inherited sentence size.
+- [x] Match tablet/iPad notices to desktop motion with smaller elements and display-only asterisk highlights; ten unit tests and sixteen Chromium/WebKit viewport checks passed, with live catalog centering verified. Physical-device access remains unavailable.
+- [x] Apply final mobile notice animation: preserve phone/desktop entry, moderately accelerate tablets, and loop text independently after bike exit; 7 motion tests, 16 Chromium/WebKit viewport checks and the live tablet catalog passed. Physical-device checks remain unavailable.
+- [x] Add global catalog notice bar (graphite marquee + one-shot SVG motorcycle), footer last-update date, public view hook and manual SQL script (sql/catalogo_avisos.sql); bar/date hidden until the user runs the SQL. Physical-device and post-SQL verification pending user execution.
+- [x] Correct Android-phone-only export proportions in a private desktop viewport after local image preparation; two-table downloaded pixels below the header match PC, visible modal/cleanup checks and all export/HD regressions passed in fixtures. Physical Android validation remains unavailable.
+- [x] Adjust only the novelty notice label, font size, centering and mobile two-line wrapping; ten viewport fixture checks and seven export regressions passed, preserving capture exclusions and all export routines.
+- [x] Update only consortium save-button appearance and add the capture-excluded novelty notice; seven viewport checks and export/quality/retry regressions passed using local fixtures. Physical device saving remains covered by the open device-access tasks below.
+- [x] Correct iPhone-only text measurement in the caller document used by html2canvas, preserving cells, modal, desktop/iPad and sharing.
+- [x] Replace iPhone per-cell baseline offsets with private renderer font-probe normalization, preserving the original grid and desktop/iPad paths.
+- [ ] Compare with the user's desktop reference on physical iPhone Safari/Chrome — no reference images or physical Apple browsers available here.
+- [x] Compare the previous iPhone implementation and isolate contact alignment to iPhone-only presentation styles, preserving all capture/share/JPEG routines and existing iPad/Android/PC styles.
+- [ ] Validate the reported white-image regression and contact alignment on a physical iPhone Safari/Chrome — requires access to the affected device; not reproduced in local Chromium/WebKit.
+- [x] Reproduce iPad preview stuck behind unresolved automatic native sharing and bypass it only on iPad; bound rendering waits and align export contacts without editing the visible modal.
+- [x] Run Chromium export regression checks for iPhone Safari/Chrome, iPad Safari/Chrome/desktop mode, Android and Windows, including contact imagery; physical Apple WebKit verification remains unavailable.
+- [x] Add iOS-only consortium capture and native-share/image-preview saving, preserving other devices.
+- [x] Verify JPEG generation (2460×3055) with tables/watermarks in Chromium using iPhone Safari/Chrome and iPad user agents, and existing downloads with Android/Windows user agents. Catalog connection is unavailable; these checks use an isolated fixture, not real Apple browsers.
+- [ ] Verify saving to Photos on physical iPhone Safari/Chrome and iPad — requires real Apple device access.
+- [x] Improve consortium export resolution locally with adaptive capture, JPEG 0.95 and cached CORS images; preserve the visible modal and saving paths.
+- [x] Run export, retry, dimensions and cache regression checks; deliver the complete updated component. Chromium fixtures and desktop WebKit passed; actual catalog data remains unavailable in the local preview.
+- [ ] Measure Storage Egress over 24 hours and verify physical Apple/Android saving — requires hosted usage metrics, elapsed time and real devices.
