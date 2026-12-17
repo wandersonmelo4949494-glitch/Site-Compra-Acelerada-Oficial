@@ -30,7 +30,7 @@ export default function Vitrine() {
         <span className="vitrine-brand-line" />
       </header>
       <section className="vitrine-content">
-        <h1>SITE ONLINE <span>24 HORAS</span></h1>
+        <h1>SITE ON-LINE <span>24 HORAS</span></h1>
         <p className="vitrine-description">Com todos os modelos de motos e a tabela de consórcio sempre atualizada!</p>
         <div className="vitrine-devices">
           <div className="vitrine-notebook">
